@@ -1,0 +1,18 @@
+{
+  "name": "picbel-plugins",
+  "owner": {
+    "name": "picbel"
+  },
+  "plugins": [
+    {
+      "name": "quality-review-plugin",
+      "source": "./plugins/quality-review-plugin",
+      "description": "빠른 코드 리뷰를 위한 /quality-review skill 추가"
+    },
+    {
+      "name": "tdd-workflow",
+      "source": "./plugins/tdd-workflow",
+      "description": "TDD 워크플로우를 위한 스킬"
+    }
+  ]
+}

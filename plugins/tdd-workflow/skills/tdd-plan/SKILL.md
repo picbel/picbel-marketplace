@@ -47,6 +47,24 @@ Each test should:
 - Test exactly one behavior
 - Build on the previous test's passing state
 
+#### Anti-pattern: Do not write setter tests
+
+Before finalizing the test list, filter out any test that only asserts a configuration or property value was set correctly. These are called **setter tests** — they verify what the developer wrote, not what the system does, so they add no safety net and break whenever the value is refactored.
+
+Ask yourself: *"Does this test fail if the behavior is broken, or only if the value is changed?"* If the answer is "only if the value changes", drop it.
+
+**Avoid tests like these:**
+- `max file upload size is 10MB` — just verifies a config value
+- `password minimum length is 8` — just verifies a number was typed
+- `api base URL is set` — just verifies a config string was assigned
+
+**Replace them with behavior tests instead:**
+- Instead of asserting `max file upload size is 10MB`, upload a file that exceeds the limit and verify it is rejected with an appropriate error
+- Instead of asserting `password minimum length is 8`, attempt registration with a 7-character password and verify validation fails
+- Instead of asserting `api base URL is set`, make a request and verify it reaches the correct endpoint
+
+The observable behavior — not the configuration — is what tests should protect.
+
 ### Step 4: Write plan.md
 
 Format each test as a checkbox with a descriptive name and brief note of what it verifies.
@@ -96,3 +114,4 @@ Internal retry logic is excluded as it's handled by infrastructure.
 - [ ] register_weakPassword_throwsValidationError — password below minimum strength is rejected
 - [ ] register_validUser_passwordIsHashed — stored password must not be plain text
 ```
+
